@@ -1,0 +1,36 @@
+{
+  "xsappname":"employeemanager",
+  "tenant-mode":"dedicated",
+  "description":"Xsuaa configurations for employee manager app",
+  "scopes":[
+    {
+      "name":"$XSAPPNAME.User",
+      "description":"User level access"
+    },
+    {
+      "name":"$XSAPPNAME.Admin",
+      "description":"Admin level access"
+    }
+  ],
+  "role-templates":[
+    {
+      "name":"Viewer",
+      "description":"Read Only",
+      "scope-references":["$XSAPPNAME.User"]
+    },
+    {
+      "name":"Admin",
+      "description":"Read Only",
+      "scope-references":["$XSAPPNAME.Admin"]
+    }
+  ],
+  "authorities-inheritance":true,
+  "oauth2-configuration": {
+    "redirect-uris": [
+      "https://a7da25d5trial-subacc-trial-hnghse8u-dev-employeemanager.cfapps.us10-001.hana.ondemand.com/**"
+    ],
+    "allowedproviders": [
+      "corp-apps"
+    ]
+  }
+}

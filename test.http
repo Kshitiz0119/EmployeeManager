@@ -1,0 +1,84 @@
+@baseurl=http://localhost:4004
+
+### View all the records in the Employee Status table
+GET {{baseurl}}/empsrv/Employee_Status
+
+### Create record in Employee Status table
+POST {{baseurl}}/empsrv/Employee_Status
+Content-Type: application/json
+
+{
+      "STATUS_ID": "4",
+      "STATUS_NAME": "Part-Time"
+}
+
+### Create record in Employee Master table
+POST {{baseurl}}/empsrv/Employee_Master
+Content-Type:application/json
+
+{
+  "EMPLOYEE_ID": "E1005",
+  "FIRST_NAME": "Prateek",
+  "LAST_NAME": "Singh",
+  "EMAIL": "p_singh10@gmail.com",
+  "DATE_OF_BIRTH": "1999-02-21",
+  "EMPLOYEE_STATUS_ID_STATUS_ID": "2",
+  "STATUS_CHANGED_DATE": "2025-07-24"
+}
+
+### View all records in Employee Qualifiications
+GET {{baseurl}}/empsrv/Employee_Qualifications
+
+### Create a record in Employee Wualiificatioins table
+POST {{baseurl}}/empsrv/Employee_Qualifications
+Content-Type: application/json
+
+{
+    "EMPLOYEE_ID_EMPLOYEE_ID":"E1005",
+    "DEGREE":"Phd",
+    "UNIVERSITY":"BHU",
+    "GRADUATION_YEAR":"2025"
+}
+
+### View all records from Employee Details
+GET {{baseurl}}/empsrv/Employee_Details
+
+### post call for action
+
+# POST {{baseurl}}/empsrv/uploadData
+# Content-Type: text/csv
+
+# {
+#   "payload":"aBc"
+# }
+
+### API for Job Scheduling service
+POST {{baseurl}}/empsrv/deleteOldRecords
+Content-Type: application/json
+
+{
+
+}
+
+
+### API for access check
+GET {{baseurl}}/odata/v2/empsrv/getUserPrivileges
+
+### API for job scheduler from deployed app link
+POST https://a7da25d5trial-subacc-trial-hnghse8u-dev-employeemanager.cfapps.us10-001.hana.ondemand.com/empsrv/deleteOldRecords
+Content-Type: application/json
+
+{
+
+}
+
+### manually sending a jwt to backend
+POST https://subacc-trial-hnghse8u.authentication.us10.hana.ondemand.com/oauth/token
+Authorization: Basic c2ItZW1wbG95ZWVtYW5hZ2VyIXQ0NjQ3OTc6OXN1bmhMUjNWTzQxaEl6bktZS2IrbXdXRktvPQ==
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=client_credentials&response_type=token
+
+###send bearer token to getPrivileges
+GET https://a7da25d5trial-subacc-trial-hnghse8u-dev-employeemanager.cfapps.us10-001.hana.ondemand.com/odata/v2/empsrv/getUserPrivileges
+Authorization: Bearer eyJhbGciOiJSUzI1NiIsImprdSI6Imh0dHBzOi8vc3ViYWNjLXRyaWFsLWhuZ2hzZTh1LmF1dGhlbnRpY2F0aW9uLnVzMTAuaGFuYS5vbmRlbWFuZC5jb20vdG9rZW5fa2V5cyIsImtpZCI6ImRlZmF1bHQtand0LWtleS1jODc1NTk4ZDZjIiwidHlwIjoiSldUIiwiamlkIjogIi92MjZsL2U5ZTVCOFkwSEdjejJsOU5MaElVY1hPcnVUdi9abHFtbERMN289In0.eyJqdGkiOiI1N2U2MzU1ZGVmMjI0NjI0OGU5MzViMDY3ZGZmNWU5MCIsImV4dF9hdHRyIjp7ImVuaGFuY2VyIjoiWFNVQUEiLCJzdWJhY2NvdW50aWQiOiJhMTk4NmJlNi1hYTYwLTRjYWItYjY5ZC03YzdmZWFmZDJlNDIiLCJ6ZG4iOiJzdWJhY2MtdHJpYWwtaG5naHNlOHUifSwic3ViIjoic2ItZW1wbG95ZWVtYW5hZ2VyIXQ0NjQ3OTciLCJhdXRob3JpdGllcyI6WyJ1YWEucmVzb3VyY2UiXSwic2NvcGUiOlsidWFhLnJlc291cmNlIl0sImNsaWVudF9pZCI6InNiLWVtcGxveWVlbWFuYWdlciF0NDY0Nzk3IiwiY2lkIjoic2ItZW1wbG95ZWVtYW5hZ2VyIXQ0NjQ3OTciLCJhenAiOiJzYi1lbXBsb3llZW1hbmFnZXIhdDQ2NDc5NyIsImdyYW50X3R5cGUiOiJjbGllbnRfY3JlZGVudGlhbHMiLCJyZXZfc2lnIjoiMjIyOGJiNjkiLCJpYXQiOjE3NTQ2NDk0NjksImV4cCI6MTc1NDY5MjY2OSwiaXNzIjoiaHR0cHM6Ly9zdWJhY2MtdHJpYWwtaG5naHNlOHUuYXV0aGVudGljYXRpb24udXMxMC5oYW5hLm9uZGVtYW5kLmNvbS9vYXV0aC90b2tlbiIsInppZCI6ImExOTg2YmU2LWFhNjAtNGNhYi1iNjlkLTdjN2ZlYWZkMmU0MiIsImF1ZCI6WyJ1YWEiLCJzYi1lbXBsb3llZW1hbmFnZXIhdDQ2NDc5NyJdfQ.gpt9I9zY3NWbmUikV_QsUfaxbHcTR6kFZH5sPd7U0fATAd4MU35rwAxOc_M51aR3rnn3onGPHlYDw65FSwjxFXyxTnuT2XTLnD5YYZ8ZK-ZK_hMk6IpWfy3J59UoRa9GVsbSogB2RnP82P9HJh9-r-1XOY-jWM4Xl6g2M0fFMNoeCAy6j2I8XHT3hw8FxQA4mVhLTLS3kYxxZpMWxExbRBofhG1E-qQZOwX65unQtE8GvoY5foIbfb5b2VEKYKvdE8xpnQog2nOMktpqobEC-ubw-9i6P40HoF_4CUC__wN3GWUH8B4ewVXCmXWukS2gf5P4uFKG3U-XVgKHk1fTWw
